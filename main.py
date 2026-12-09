@@ -60,6 +60,9 @@ def main():
         raise ValueError("read-back mismatch: file bytes differ from story")
     if back.endswith(b"\n"):
         raise ValueError("entry.txt must not end with a newline")
+    # Re-run the full gate on what actually landed on disk, so a bad
+    # write can never slip through on the strength of the in-memory copy.
+    validate(back.decode("utf-8"))
 
     return 0
 
